@@ -1,130 +1,217 @@
-import Link from "next/link";
-import { FaExternalLinkAlt, FaGithub, FaStar } from "react-icons/fa";
+"use client";
 
-const projects = [
+import { useState } from "react";
+import Link from "next/link";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+
+type ProjectCategory =
+  | "ALL"
+  | "FRONTEND"
+  | "FULL STACK"
+  | "MOBILE"
+  | "BACKEND & API"
+  | "BOTS & AUTOMATION";
+
+interface ProjectItem {
+  title: string;
+  description: string;
+  highlight: string;
+  category: Exclude<ProjectCategory, "ALL">;
+  status: string;
+  isLive?: boolean;
+  stack: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+}
+
+const projects: ProjectItem[] = [
   {
     title: "Aurenza UI",
-    description: "Modern, highly accessible, and modular design system & UI component library engineered for high-performance React and Next.js web applications.",
-    link: "https://aurenza-ui.vercel.app",
-    tag: "FEATURED FLAGSHIP",
-    tagBg: "bg-brutal-lime",
+    description:
+      "Modular React and Next.js component library and design system built with accessible primitives and consistent utility tokens.",
+    highlight: "Reusable UI primitives with keyboard-accessible patterns and Storybook docs.",
+    category: "FRONTEND",
+    status: "LIVE",
+    isLive: true,
     stack: ["React", "TypeScript", "Tailwind CSS", "Storybook"],
-    featured: true,
+    liveUrl: "https://aurenza-ui.vercel.app",
+    repoUrl: "https://github.com/MrAbhi2k3/Aurenza-UI",
   },
   {
     title: "MusicSync",
-    description: "Cross-platform synchronized music streaming and collaborative listening experience with real-time room syncing.",
-    link: "https://musicsyns.vercel.app",
-    tag: "LIVE STREAMING",
-    tagBg: "bg-brutal-cyan",
+    description:
+      "Cross-platform synchronized music streaming app enabling shared listening rooms with real-time playback state.",
+    highlight: "WebSocket room synchronization paired with a Python REST backend.",
+    category: "MOBILE",
+    status: "LIVE",
+    isLive: true,
     stack: ["Flutter", "Dart", "Python REST API", "WebSockets"],
-    featured: true,
+    liveUrl: "https://musicsync.vercel.app",
+    repoUrl: "https://github.com/MrAbhi2k3/MusicSync",
   },
   {
     title: "MovieSync",
-    description: "Synchronized group movie room platform enabling users to stream and chat simultaneously in real time.",
-    link: "https://github.com/MrAbhi2k3/MovieSync",
-    tag: "GITHUB REPO",
-    tagBg: "bg-brutal-yellow",
+    description:
+      "Synchronized group watch-party web application allowing users to stream media and chat together in real time.",
+    highlight: "Low-latency playback state and room chat powered by Socket.io.",
+    category: "FULL STACK",
+    status: "OPEN SOURCE",
     stack: ["React", "Node.js", "Socket.io"],
-    featured: false,
+    repoUrl: "https://github.com/MrAbhi2k3/MovieSync",
   },
   {
     title: "SaavnAPI",
-    description: "High-throughput API wrapper for JioSaavn to search, extract metadata, and stream audio tracks, albums, and playlists.",
-    link: "https://github.com/MrAbhi2k3/SaavnAPI",
-    tag: "API SERVICE",
-    tagBg: "bg-brutal-orange",
-    stack: ["FastAPI", "Python", "Redis Cache"],
-    featured: false,
+    description:
+      "RESTful API wrapper for JioSaavn to search tracks, extract structured metadata, and serve album and playlist streams.",
+    highlight: "FastAPI endpoints backed by Redis caching for repeated metadata queries.",
+    category: "BACKEND & API",
+    status: "OPEN SOURCE",
+    stack: ["FastAPI", "Python", "Redis"],
+    repoUrl: "https://github.com/MrAbhi2k3/SaavnAPI",
   },
   {
     title: "Recipe Sharing Community",
-    description: "Full-stack MERN platform where culinary enthusiasts discover, review, save, and publish food recipes.",
-    link: "https://github.com/MrAbhi2k3/RecipeSharingCommunity",
-    tag: "MERN STACK",
-    tagBg: "bg-brutal-pink",
-    stack: ["MongoDB", "Express", "React", "Node.js"],
-    featured: false,
+    description:
+      "Full-stack MERN web platform where users publish, search, review, and bookmark community recipes.",
+    highlight: "RESTful CRUD architecture with MongoDB persistence and user collections.",
+    category: "FULL STACK",
+    status: "OPEN SOURCE",
+    stack: ["MongoDB", "Express.js", "React", "Node.js"],
+    repoUrl: "https://github.com/MrAbhi2k3/RecipeSharingCommunity",
   },
   {
     title: "Telegram Filestore Bot",
-    description: "Asynchronous Python bot with MongoDB integration for persistent file archiving and instant sharing link generation.",
-    link: "https://github.com/MrAbhi2k3/TG-FileStore",
-    tag: "PYTHON BOT",
-    tagBg: "bg-brutal-cyan",
+    description:
+      "Asynchronous Telegram bot with MongoDB indexing for archiving media files and generating shareable retrieval links.",
+    highlight: "Event-driven Pyrogram handlers with persistent file ID mapping.",
+    category: "BOTS & AUTOMATION",
+    status: "OPEN SOURCE",
     stack: ["Pyrogram", "Python", "MongoDB"],
-    featured: false,
+    repoUrl: "https://github.com/MrAbhi2k3/TG-FileStore",
   },
   {
     title: "DeepSeek Clone",
-    description: "Modern responsive web interface replicating AI model interactions, streaming chat responses, and prompt sessions.",
-    link: "https://github.com/MrAbhi2k3/DeepSeek-Clone",
-    tag: "AI WEBAPP",
-    tagBg: "bg-brutal-lime",
-    stack: ["Next.js", "Tailwind", "AI SDK"],
-    featured: false,
+    description:
+      "Responsive AI chat interface supporting streaming model responses, prompt history, and session management.",
+    highlight: "Streaming UI built with Next.js App Router and the Vercel AI SDK.",
+    category: "FRONTEND",
+    status: "OPEN SOURCE",
+    stack: ["Next.js", "Tailwind CSS", "AI SDK"],
+    repoUrl: "https://github.com/MrAbhi2k3/DeepSeek-Clone",
   },
   {
     title: "Terabox Extractor",
-    description: "Automated media bypass utility and script to parse Terabox URLs and generate direct download endpoints.",
-    link: "https://github.com/MrAbhi2k3/TeraboxLinkExtractor",
-    tag: "AUTOMATION",
-    tagBg: "bg-brutal-yellow",
+    description:
+      "Automated URL parsing utility and FastAPI service to extract direct media download endpoints from Terabox links.",
+    highlight: "Structured scraping pipeline wrapped in a clean JSON API.",
+    category: "BOTS & AUTOMATION",
+    status: "OPEN SOURCE",
     stack: ["Python", "Web Scraping", "FastAPI"],
-    featured: false,
+    repoUrl: "https://github.com/MrAbhi2k3/TeraboxLinkExtractor",
   },
 ];
 
+const categories: ProjectCategory[] = [
+  "ALL",
+  "FRONTEND",
+  "FULL STACK",
+  "MOBILE",
+  "BACKEND & API",
+  "BOTS & AUTOMATION",
+];
+
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("ALL");
+
+  const filteredProjects =
+    activeCategory === "ALL"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
   return (
     <section className="mx-auto mt-8 sm:mt-12 mb-10 sm:mb-12 w-full" id="projects">
       <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-2 border-b-3 sm:border-b-4 border-foreground pb-2 sm:pb-3">
         <div>
-          <span className="inline-block border-2 border-foreground bg-primary px-2 py-0.5 text-[10px] sm:text-xs font-black uppercase text-primary-foreground shadow-brutal-sm">
+          <span className="inline-block border-2 border-foreground bg-primary px-2 py-0.5 text-2xs sm:text-xs font-black uppercase text-primary-foreground shadow-brutal-sm">
             PORTFOLIO
           </span>
           <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase mt-1">
             SELECTED PROJECTS
           </h2>
         </div>
-        <span className="text-[10px] sm:text-xs md:text-sm font-black uppercase opacity-70">
-          [{projects.length} SHIPPED]
+        <span className="text-2xs sm:text-xs md:text-sm font-black uppercase opacity-70">
+          [{filteredProjects.length} OF {projects.length} SHOWN]
         </span>
       </div>
 
+      {/* Category Filter Bar */}
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        className="mb-6 flex flex-wrap gap-2"
+      >
+        {categories.map((cat) => {
+          const isActive = activeCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveCategory(cat)}
+              className={`border-2 border-foreground px-3 py-1.5 text-2xs sm:text-xs font-black uppercase tracking-wider transition cursor-pointer ${
+                isActive
+                  ? "bg-primary text-primary-foreground shadow-brutal-sm"
+                  : "bg-card text-foreground hover:bg-muted"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
-        {projects.map((project) => (
+        {filteredProjects.map((project) => (
           <article
             key={project.title}
-            className={`group flex flex-col justify-between border-3 sm:border-4 border-foreground bg-card p-4 sm:p-6 shadow-brutal transition-all duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-brutal-lg ${
-              project.featured ? "md:col-span-1 border-primary/90" : ""
-            }`}
+            className="group flex flex-col justify-between border-3 sm:border-4 border-foreground bg-card p-4 sm:p-5 shadow-brutal transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg"
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className={`inline-flex items-center gap-1 border-2 border-foreground ${project.tagBg} px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase text-black shadow-brutal-sm`}>
-                  {project.featured && <FaStar className="h-2.5 w-2.5 text-black" />}
-                  <span>{project.tag}</span>
-                </span>
-                <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground">
-                  {"//"} {project.title.toLowerCase().replace(/\s+/g, '-')}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`border-2 border-foreground px-2 py-0.5 text-2xs font-black uppercase shadow-brutal-sm ${
+                      project.isLive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-foreground"
+                    }`}
+                  >
+                    {project.status}
+                  </span>
+                  <span className="border border-foreground bg-background px-2 py-0.5 text-2xs font-mono font-bold uppercase text-muted-foreground">
+                    {project.category}
+                  </span>
+                </div>
               </div>
 
-              <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight break-words group-hover:text-primary transition-colors">
+              <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-foreground break-words">
                 {project.title}
               </h3>
 
-              <p className="mt-2 text-xs sm:text-sm font-semibold text-muted-foreground leading-relaxed break-words">
+              <p className="mt-1.5 text-xs sm:text-sm font-semibold text-muted-foreground leading-relaxed break-words">
                 {project.description}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <p className="mt-2 text-2xs sm:text-xs font-bold text-foreground/90 border-l-3 border-primary pl-2.5">
+                {project.highlight}
+              </p>
+
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-foreground bg-muted px-2 py-0.5 text-[10px] font-mono font-bold uppercase text-foreground"
+                    className="border border-foreground bg-muted px-2 py-0.5 text-2xs font-mono font-bold uppercase text-foreground"
                   >
                     {tech}
                   </span>
@@ -132,16 +219,30 @@ const Projects = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t-2 border-foreground/30 flex items-center justify-between">
-              <Link
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="brutal-btn bg-foreground text-background px-4 py-2 text-xs font-black uppercase tracking-wider gap-2 hover:bg-primary hover:text-primary-foreground"
-              >
-                <span>VISIT PROJECT</span>
-                <FaExternalLinkAlt className="h-3 w-3" />
-              </Link>
+            <div className="mt-5 pt-3.5 border-t-2 border-foreground/20 flex flex-wrap items-center gap-2.5">
+              {project.liveUrl && (
+                <Link
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="brutal-btn bg-primary text-primary-foreground px-3.5 py-2 text-2xs sm:text-xs font-black uppercase tracking-wider gap-1.5"
+                >
+                  <span>LIVE DEMO</span>
+                  <FaExternalLinkAlt className="h-3 w-3 shrink-0" />
+                </Link>
+              )}
+
+              {project.repoUrl && (
+                <Link
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="brutal-btn bg-foreground text-background px-3.5 py-2 text-2xs sm:text-xs font-black uppercase tracking-wider gap-1.5 hover:bg-primary hover:text-primary-foreground"
+                >
+                  <FaGithub className="h-3.5 w-3.5 shrink-0" />
+                  <span>SOURCE CODE</span>
+                </Link>
+              )}
             </div>
           </article>
         ))}
@@ -152,10 +253,10 @@ const Projects = () => {
           href="https://github.com/MrAbhi2k3"
           target="_blank"
           rel="noopener noreferrer"
-          className="brutal-btn w-full sm:w-auto bg-brutal-yellow text-black px-4 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm font-black uppercase tracking-wider gap-2.5 text-center"
+          className="brutal-btn w-full sm:w-auto bg-primary text-primary-foreground px-5 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-sm font-black uppercase tracking-wider gap-2.5 text-center"
         >
           <FaGithub className="h-4 w-4 shrink-0" />
-          <span>MORE ON GITHUB @MRABHI2K3</span>
+          <span>MORE REPOSITORIES ON GITHUB</span>
         </Link>
       </div>
     </section>

@@ -57,8 +57,17 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   * {
     border-color: hsl(var(--border));
+  }
+
+  *:focus-visible {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 2px;
   }
 
   body {
@@ -165,6 +174,40 @@
   animation: hero-float-bolt 2.8s ease-in-out infinite;
 }
 
-.animate-hero-pro {
-  animation: hero-float-pro 3.2s ease-in-out infinite 0.4s;
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .brutal-dots-bg,
+  .animate-ticker,
+  .animate-hero-code,
+  .animate-hero-bolt,
+  .animate-hero-pro {
+    animation: none !important;
+  }
+
+  .brutal-card,
+  .brutal-btn {
+    transition: none !important;
+  }
 }

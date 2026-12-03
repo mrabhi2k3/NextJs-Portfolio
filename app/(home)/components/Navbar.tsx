@@ -5,43 +5,61 @@ import { useTheme } from "next-themes";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { Moon, Sun } from "lucide-react";
 
+const navLinks = [
+  { label: "Services", href: "#services" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
+];
+
+const socials = [
+  {
+    label: "GitHub",
+    link: "https://github.com/MrAbhi2k3",
+    Icon: FaGithub,
+  },
+  {
+    label: "LinkedIn",
+    link: "https://www.linkedin.com/in/KumaarAbhishek/",
+    Icon: FaLinkedin,
+  },
+  {
+    label: "Instagram",
+    link: "https://www.instagram.com/mrabhi_2k3/",
+    Icon: FaInstagram,
+  },
+];
+
 const Navbar = () => {
   const { resolvedTheme, setTheme } = useTheme();
-
-  const socials = [
-    {
-      label: "GitHub",
-      link: "https://github.com/MrAbhi2k3",
-      Icon: FaGithub,
-    },
-    {
-      label: "LinkedIn",
-      link: "https://www.linkedin.com/in/KumaarAbhishek/",
-      Icon: FaLinkedin,
-    },
-    {
-      label: "Instagram",
-      link: "https://www.instagram.com/mrabhi_2k3/",
-      Icon: FaInstagram,
-    },
-  ];
-
   const isDark = resolvedTheme === "dark";
 
   return (
-    <nav className="sticky top-2 z-30 mb-8 w-full">
-      <div className="mx-auto flex w-full flex-wrap items-center justify-between gap-2 border-2 sm:border-4 border-foreground bg-card p-2.5 sm:p-4 shadow-brutal sm:shadow-brutal-lg">
+    <nav aria-label="Primary Navigation" className="sticky top-2 z-30 mb-8 w-full">
+      <div className="mx-auto flex w-full flex-wrap items-center justify-between gap-3 border-2 sm:border-4 border-foreground bg-card p-2.5 sm:p-4 shadow-brutal sm:shadow-brutal-lg">
         <Link
           href="/"
-          className="bg-primary px-2 sm:px-3 py-1 text-sm sm:text-xl font-black tracking-tight text-primary-foreground border-2 border-foreground uppercase transition hover:translate-x-0.5 hover:translate-y-0.5"
+          className="bg-primary px-2.5 sm:px-3 py-1 text-sm sm:text-xl font-black tracking-tight text-primary-foreground border-2 border-foreground uppercase transition hover:translate-x-0.5 hover:translate-y-0.5"
         >
           MrAbhi2k3_
         </Link>
 
+        <div className="hidden md:flex items-center gap-1.5">
+          {navLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="border-2 border-transparent px-2.5 py-1 text-xs font-black uppercase tracking-wider text-foreground transition hover:border-foreground hover:bg-primary hover:text-primary-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {socials.map((social) => {
             const Icon = social.Icon;
-
             return (
               <Link
                 href={social.link}
