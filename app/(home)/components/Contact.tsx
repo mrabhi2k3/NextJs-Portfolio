@@ -131,7 +131,7 @@ const Contact = () => {
                 placeholder="YOUR NAME"
                 disabled={isLoading}
                 maxLength={80}
-                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
+                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
                 required
               />
               <input
@@ -142,7 +142,7 @@ const Contact = () => {
                 placeholder="YOUR EMAIL"
                 disabled={isLoading}
                 maxLength={100}
-                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
+                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
                 required
               />
               <input
@@ -153,7 +153,7 @@ const Contact = () => {
                 placeholder="TELEGRAM USERNAME (WITHOUT @)"
                 disabled={isLoading}
                 maxLength={50}
-                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
+                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
               />
               <input
                 type="text"
@@ -163,7 +163,7 @@ const Contact = () => {
                 placeholder="SUBJECT"
                 disabled={isLoading}
                 maxLength={120}
-                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
+                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none disabled:opacity-50"
                 required
               />
               <textarea
@@ -174,7 +174,7 @@ const Contact = () => {
                 rows={3}
                 disabled={isLoading}
                 maxLength={1500}
-                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold uppercase placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none resize-none disabled:opacity-50"
+                className="w-full border-2 border-foreground bg-background px-3 py-2 text-xs font-bold placeholder:text-muted-foreground focus:bg-brutal-yellow/20 focus:outline-none resize-none disabled:opacity-50"
                 required
               />
               <button
